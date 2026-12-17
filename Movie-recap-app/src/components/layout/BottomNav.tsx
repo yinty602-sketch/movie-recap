@@ -1,59 +1,28 @@
 import React from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
-import { Home, Compass, Plus, Film, User } from 'lucide-react';
+import { BottomNav } from './BottomNav';
 
-const navItems = [
-  { path: '/', icon: Home, label: 'Home' },
-  { path: '/explore', icon: Compass, label: 'Explore' },
-  { path: '/create', icon: Plus, label: 'Create', special: true },
-  { path: '/my-recaps', icon: Film, label: 'Recaps' },
-  { path: '/profile', icon: User, label: 'Profile' },
-];
+interface Props {
+  children: React.ReactNode;
+  title?: string;
+  showNav?: boolean;
+}
 
-export function BottomNav() {
-  const navigate = useNavigate();
-  const location = useLocation();
-
+export function MobileLayout({ children, title, showNav = true }: Props) {
   return (
-    <nav className="absolute bottom-0 left-0 right-0 h-20 bg-[#111111]/95 backdrop-blur-xl border-t border-white/5 flex items-center justify-around px-4 z-50">
-      {navItems.map((item) => {
-        const Icon = item.icon;
-        const active = location.pathname === item.path;
-
-        if (item.special) {
-          return (
-            <button
-              key={item.path}
-              onClick={() => navigate(item.path)}
-              className="relative -mt-8 w-14 h-14 rounded-full bg-gradient-to-br from-purple-600 to-pink-500 flex items-center justify-center shadow-lg shadow-purple-500/40 active:scale-95 transition-transform"
-            >
-              <Icon className="w-7 h-7 text-white" strokeWidth={2.5} />
-            </button>
-          );
-        }
-
-        return (
-          <button
-            key={item.path}
-            onClick={() => navigate(item.path)}
-            className="flex flex-col items-center gap-1 py-2 px-3"
-          >
-            <Icon
-              className={`w-6 h-6 transition-colors ${
-                active ? 'text-purple-400' : 'text-gray-500'
-              }`}
-              strokeWidth={active ? 2.5 : 2}
-            />
-            <span
-              className={`text-[10px] font-medium ${
-                active ? 'text-purple-400' : 'text-gray-500'
-              }`}
-            >
-              {item.label}
-            </span>
-          </button>
-        );
-      })}
-    </nav>
+    <div className="min-h-screen bg-black text-white flex justify-center">
+      {/* Mobile frame /}
+      <div className="w-full max-w-[430px] min-h-screen bg-[#0A0A0A] relative overflow-hidden">
+        {title && (
+          <header className="sticky top-0 z-20 bg-[#0A0A0A]/95 backdrop-blur border-b border-white/10 px-4 py-3">
+            <h1 className="text-base font-semibold text-white">{title}</h1>
+          </header>
+        )}
+        {/ Content area with bottom nav spacing */}
+        <main className={`${showNav ? 'pb-20' : 'pb-6'} overflow-y-auto h-screen`}>
+          {children}
+        </main>
+        {showNav && <BottomNav />}
+      </div>
+    </div>
   );
 }
