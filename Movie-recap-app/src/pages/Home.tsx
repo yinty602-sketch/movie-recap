@@ -1,4 +1,3 @@
-import React from 'react';
 import { Search, Bell, Play, TrendingUp } from 'lucide-react';
 
 const featuredMovies = [
