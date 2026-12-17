@@ -1,8 +1,8 @@
-import React from 'react';
+import type { FC } from 'react';
 import { MobileLayout } from '../components/layout/MobileLayout';
 import { MovieDetail as MovieDetailView } from '../components/movie/MovieDetail';
 
-export const MovieDetail: React.FC = () => {
+const MovieDetail: FC = () => {
   const sampleMovie = {
     id: '1',
     title: 'Movie Title',
@@ -16,3 +16,5 @@ export const MovieDetail: React.FC = () => {
     </MobileLayout>
   );
 };
+
+export default MovieDetail;
